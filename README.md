@@ -1,38 +1,44 @@
-# Port Scanner
+# Advanced Port Scanner (Python)
 
-## Description
-A simple TCP port scanner built with Python sockets. Scans custom port ranges and identifies common services.
+A multi-threaded TCP port scanner built in Python with banner grabbing and service detection. Designed for network reconnaissance and basic vulnerability assessment.
 
-## Features
-- Custom target (IP/domain)
-- Custom port range
-- Common port service names
-- Scan timing
-- Safe default target (scanme.nmap.org)
 
-## Usage
+##  Features
+
+*  Scan open ports on a target (IP/domain)
+*  Multi-threaded scanning using ThreadPoolExecutor
+*  Service detection (HTTP, SSH, etc.)
+*  Banner grabbing (detect versions & server info)
+*  Save scan results to file
+*  Command-line interface (CLI support)
+
+
+##  Technologies Used
+
+* Python 3
+* socket
+* threading / concurrent.futures
+* argparse
+
+
+##  Usage
+
 ```bash
-cd port_scanner
 python port_scanner.py -t scanme.nmap.org -p 1-100
-```
 
-### Examples
-```
-python port_scanner.py -t localhost -p 1-1000
-python port_scanner.py -t scanme.nmap.org -p 80,22
-```
 
-**Output:** [+] formatted ports/banners, saved to `scan_results.txt`.
 
-Results include full banners for recon.
+##  Example Output
+[+] Port 22 (SSH) OPEN | Banner: OpenSSH
+[+] Port 80 (HTTP) OPEN | Banner: Apache Server
 
-## Safe Testing Targets
-- `localhost` or `127.0.0.1`
-- `scanme.nmap.org`
 
-⚠️ Do not scan unauthorized systems.
 
-## Next Level Ideas
-- Multi-threaded for speed
-- GUI interface
-- Results export to file
+##  Disclaimer
+
+This tool is developed for educational purposes only. Do not scan unauthorized systems.
+
+
+##  Author
+
+Nitin Verma
